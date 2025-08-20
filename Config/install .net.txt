@@ -1,0 +1,22 @@
+# copy service
+cp /root/bot/Config/bot.service /etc/systemd/system/bot.service
+
+# add swap
+chmod +x /root/bot/Config/add_swap.sh && /root/bot/Config/add_swap.sh
+
+# reduce journal
+echo -e "SystemMaxUse=100M\nSystemMaxFileSize=30M\nSystemMaxFiles=5" >> /etc/systemd/journald.conf && systemctl restart systemd-journald
+
+# add aliases
+echo -e "alias tr='watch -n 5 tail -n 15 /root/bot/stat.txt'\nalias sto='service bot stop;nano /root/bot/settings.json'\nalias sta='service bot restart;tr'\nalias st1='systemctl enable bot;service bot start;sleep 15;service bot stop;nano /root/bot/settings.json'" >> ~/.bashrc;source ~/.bashrc
+
+# redude logs
+apt update && apt install wget nano rsyslog && echo -e '/var/log/syslog\n{\n        rotate 1\n        daily\n        missingok\n        notifempty\n        delaycompress\n        compress\n        postrotate\n                /usr/lib/rsyslog/rsyslog-rotate\n        endscript\n}\n\n/var/log/mail.info\n/var/log/mail.warn\n/var/log/mail.err\n/var/log/mail.log\n/var/log/daemon.log\n/var/log/kern.log\n/var/log/auth.log\n/var/log/user.log\n/var/log/lpr.log\n/var/log/cron.log\n/var/log/debug\n/var/log/messages\n{\n        rotate 1\n        daily\n        missingok\n        notifempty\n        compress\n        delaycompress\n        sharedscripts\n        postrotate\n                /usr/lib/rsyslog/rsyslog-rotate\n        endscript\n}\n' > /etc/logrotate.d/rsyslog && systemctl restart rsyslog
+
+# install .net
+wget https://packages.microsoft.com/config/ubuntu/20.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+dpkg -i packages-microsoft-prod.deb
+rm packages-microsoft-prod.deb
+
+apt-get update && \
+  apt-get install -y dotnet-sdk-8.0

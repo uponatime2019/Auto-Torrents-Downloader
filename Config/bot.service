@@ -1,0 +1,18 @@
+[Unit]
+Description=MyBot
+
+[Service]
+WorkingDirectory=/root/bot/
+ExecStart=/usr/bin/dotnet "/root/bot/AutoTorrentsDownloader.dll"
+#Environment=DOTNET_ROOT=/usr/bin/dotnet
+User=root
+#User=www-data
+Restart=always
+RestartSec=25
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=DOTNET_PRINT_TELEMETRY_MESSAGE=false
+
+[Install]
+WantedBy=multi-user.target
+
+#nano /etc/systemd/system/bot.service

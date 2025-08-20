@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "AutoTorrentsDownloader": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}
